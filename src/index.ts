@@ -12,6 +12,7 @@ import path from 'path';
 import type { ActionContext, Form, PluginApi, RowContext } from '@webship.co/workspace-plugin-api';
 
 import type { ForgeItem, ForgeProvider, ForgeRepo } from './provider';
+import { addCatalogs, ownerLabel } from './i18n';
 
 export * from './provider';
 
@@ -54,6 +55,7 @@ export function repoPathAt(host: string, url: string): string | null {
 }
 
 export function registerForge(api: PluginApi, f: ForgeProvider): void {
+  addCatalogs(api);
   const { esc, workspaceDir, listProjects, screenAction, iconHtml, NAME_RE } = api.lib;
   const post = (name: string) => `/actions/p/${api.name}/${name}`;
   const shq = (v: unknown) => `'${String(v).replace(/'/g, `'\\''`)}'`;
@@ -63,7 +65,7 @@ export function registerForge(api: PluginApi, f: ForgeProvider): void {
 
   // ---- The menu on a project row ---------------------------------------------------------------
 
-  api.addRowMenu(f.id, { label: f.label, row: 0 }, (ctx: RowContext) => {
+  api.addRowMenu(f.id, { label: ownerLabel(api, f.label), row: 0 }, (ctx: RowContext) => {
     const { key, project, dir, vals } = ctx;
     const pdir = path.join(dir, project);
     if (!fs.existsSync(path.join(pdir, '.git'))) return null;
@@ -77,7 +79,7 @@ export function registerForge(api: PluginApi, f: ForgeProvider): void {
     const caption = repo.remote === 'origin' ? 'origin' : repo.remote;
     const modal = (name: string) => `hx-post="${post(name)}" hx-vals='{"workspace":"${esc(key)}","projectName":"${esc(project)}"}' hx-target="#editor-modal-body" hx-swap="innerHTML"`;
     return `<span class="act-with-status"><div class="uk-inline act-menu act-menu-${esc(f.id)} act-menu-forge">
-        <button class="uk-button uk-button-default uk-button-small" type="button" title="${esc(repo.path)} on ${esc(f.title)}"><span uk-icon="icon: git-fork; ratio: .7"></span> ${esc(f.label)} <span uk-icon="icon: chevron-down; ratio: .6"></span></button>
+        <button class="uk-button uk-button-default uk-button-small" type="button" title="${esc(repo.path)} on ${esc(f.title)}"><span uk-icon="icon: git-fork; ratio: .7"></span> ${esc(ownerLabel(api, f.label))} <span uk-icon="icon: chevron-down; ratio: .6"></span></button>
         <div uk-dropdown="mode: click; pos: bottom-right"><ul class="uk-nav uk-dropdown-nav">
           <li class="uk-nav-header forge-menu-repo" data-group="repository">${esc(repo.path)}${branch ? ` · ${esc(branch)}` : ''}</li>
           <li><a href="${esc(repo.web)}" target="_blank" rel="noopener"><span uk-icon="icon: link-external; ratio: .7"></span> Open the repository</a></li>
