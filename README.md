@@ -20,3 +20,11 @@ how the open issues and requests are listed, the command that opens a request, t
 A provider may also put entries of its own in the row menu with `menuItems(ctx)`: `<li>` items shown after "Open the
 repository". A tracker of the same service (`@webship.co/workspace-tracker`) puts "Issues — get, analyze, work…" there, and
 its entries take the place of the plain "Open issues" list, so the service keeps one button. Without it nothing changes.
+
+## Languages
+
+The strings this package draws are in `i18n/en.json`, written from the sources by the core's extractor, and translated in `i18n/ar.json`. A plugin that registers through this package gets them on a dashboard that speaks more than English; an older one shows the English text.
+
+After changing a text a person reads, run `WORKSPACE_APP=<core>/core/workspace-app npm run i18n` and add its translation to each catalog: `npm test` fails on a string that is not in the catalogs.
+
+The owner's words: `label:` in a member plugin's settings names its menu button instead of the provider's, one string or one per language (`label: { en: Acme Cloud, ar: … }`), falling back to the provider's name; `ownerLabel()` in `src/i18n.ts`, read on an older dashboard as its English.

@@ -1,0 +1,13 @@
+{
+  "All of them": "كلها",
+  "Clone a repository into this folder": "استنساخ مستودع إلى هذا المجلد",
+  "Copy the clone URL": "نسخ رابط الاستنساخ",
+  "New issue": "بلاغ جديد",
+  "Not now": "ليس الآن",
+  "on": "على",
+  "Open issues": "البلاغات المفتوحة",
+  "Open the repository": "فتح المستودع",
+  "Repository (owner/name, or its URL)": "المستودع (owner/name، أو رابطه)",
+  "The project is on a detached HEAD: check out a branch first.": "المشروع على HEAD منفصل: بدّل إلى فرع أولًا.",
+  "Unknown project.": "مشروع غير معروف."
+}
