@@ -1,5 +1,9 @@
 # @webship.co/workspace-forge
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship.co/workspace-forge) · [GitHub](https://github.com/webship/workspace-forge) · [Issues](https://github.com/webship/workspace-forge/issues) · [Releases](https://github.com/webship/workspace-forge/releases) · [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x)
+<!-- links:end -->
+
 The forge family's shared base for [Webship Workspace](https://github.com/webship/workspace)
 plugins. A forge plugin (`@webship.co/workspace-github`, `-gitlab`, `-bitbucket`) is one call plus its
 provider:
@@ -20,6 +24,14 @@ how the open issues and requests are listed, the command that opens a request, t
 A provider may also put entries of its own in the row menu with `menuItems(ctx)`: `<li>` items shown after "Open the
 repository". A tracker of the same service (`@webship.co/workspace-tracker`) puts "Issues — get, analyze, work…" there, and
 its entries take the place of the plain "Open issues" list, so the service keeps one button. Without it nothing changes.
+
+## Install
+
+```bash
+npm install @webship.co/workspace-forge
+```
+
+In a member plugin of the family, as a dependency. A workspace gets it with that plugin: `bash core/scripts/plugins.sh --require <plugin> --with-needs`.
 
 ## Languages
 
